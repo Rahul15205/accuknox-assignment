@@ -87,7 +87,7 @@ Skipped (Duplicate): 3
 
 - Open Library is free, needs no API key, and returns title, author and publish year in one search request.
 - There is no public API for student scores, so a mock JSON file served by `python3 -m http.server` stands in for one. The script still makes a real HTTP request to it.
-- In Task 1 a book is identified by `(title, author)`. Open Library results have no simple stable ID, and the same title can exist by different authors.
+- In Task 1 a book is identified by (title, author) to keep it simple. The API's key field (e.g. /works/OL…W) would be a stricter unique ID.
 - In Task 3 the email identifies a user, so a row without one is skipped, and a repeated email is ignored so the first record is kept rather than overwritten.
 - If an API is down, slow or returns an error status, the request times out after 10 seconds or `raise_for_status()` fails; the script prints a clear error message and exits with code 1 instead of crashing with a traceback.
 
